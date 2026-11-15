@@ -43,7 +43,7 @@ LazyVim-based setup using lazy.nvim plugin manager:
 - **Entry point**: `nvim/init.lua` loads `config.lazy`
 - **Structure**: `nvim/lua/config/` contains core config (autocmds, keymaps, options)
 - **Plugins**: `nvim/lua/plugins/` contains custom plugin configurations
-- **Key plugins**: colorscheme, git integration, formatting, vim-herdr-navigation (only loaded inside Herdr), lualine
+- **Key plugins**: colorscheme, git integration, formatting, edger (only loaded inside Herdr), lualine
 
 ### Herdr Configuration
 
@@ -51,8 +51,8 @@ Herdr (terminal workspace manager for AI agents) replaces tmux.
 
 - **Config file**: `herdr/config.toml` — the only tracked file in `herdr/`; sessions, sockets, logs and installed plugins are gitignored
 - **Theme**: built-in `catppuccin`
-- **Plugins**: `vim-herdr-navigation` (installed with `herdr plugin install paulbkim-dev/vim-herdr-navigation`)
-- **Keybindings**: default prefix `ctrl+b`; `ctrl+h/j/k/l` are bound to the navigation plugin's actions (forward to nvim when it is in the foreground, otherwise move pane focus)
+- **Plugins**: `edger` (installed with `herdr plugin install suderman/edger`)
+- **Keybindings**: default prefix `ctrl+b`; `ctrl+h/j/k/l` run edger's `bin/edger` (path looked up in `herdr/plugins.json`): forward to nvim when it is in the foreground, otherwise move pane focus; at a tab edge `ctrl+h/l` cross into the previous/next tab and `ctrl+j/k` into the adjacent workspace (a quick double press at the last tab/workspace creates a new one). nvim maps the same keys to `:EdgerLeft` etc. (`nvim/lua/plugins/edger.lua`)
 - **Reload config**: `prefix+shift+r` or `herdr server reload-config`
 
 ### Other Key Configurations

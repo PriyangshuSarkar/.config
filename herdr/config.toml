@@ -32,24 +32,28 @@ navigate_pane_down = "ctrl+j"
 last_pane = "prefix+tab"
 
 # ===============================
-# NEOVIM <-> HERDR NAVIGATION (vim-herdr-navigation plugin)
+# NEOVIM <-> HERDR NAVIGATION (edger plugin)
+# Forwards to nvim when it is in the foreground, otherwise moves pane focus;
+# at a tab edge h/l cross into the previous/next tab, j/k into the adjacent
+# workspace. The script is called directly (not plugin_action) so it forwards
+# ctrl+<key> into nvim instead of edger's default alt+<key>
 # ===============================
 [[keys.command]]
 key = "ctrl+h"
-type = "plugin_action"
-command = "vim-herdr-navigation.left"
+type = "shell"
+command = '''/opt/homebrew/bin/bash "$(jq -r '.[] | select(.plugin_id == "edger") | .plugin_root' "$HOME/.config/herdr/plugins.json")/bin/edger" left ctrl+h'''
 
 [[keys.command]]
 key = "ctrl+j"
-type = "plugin_action"
-command = "vim-herdr-navigation.down"
+type = "shell"
+command = '''/opt/homebrew/bin/bash "$(jq -r '.[] | select(.plugin_id == "edger") | .plugin_root' "$HOME/.config/herdr/plugins.json")/bin/edger" down ctrl+j'''
 
 [[keys.command]]
 key = "ctrl+k"
-type = "plugin_action"
-command = "vim-herdr-navigation.up"
+type = "shell"
+command = '''/opt/homebrew/bin/bash "$(jq -r '.[] | select(.plugin_id == "edger") | .plugin_root' "$HOME/.config/herdr/plugins.json")/bin/edger" up ctrl+k'''
 
 [[keys.command]]
 key = "ctrl+l"
-type = "plugin_action"
-command = "vim-herdr-navigation.right"
+type = "shell"
+command = '''/opt/homebrew/bin/bash "$(jq -r '.[] | select(.plugin_id == "edger") | .plugin_root' "$HOME/.config/herdr/plugins.json")/bin/edger" right ctrl+l'''
