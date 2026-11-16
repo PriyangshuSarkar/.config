@@ -1,7 +1,7 @@
 _gsy_merge() {
   local target="$1"
   echo "🔁 merging $target..."
-  git merge "$target" || {
+  git merge --no-edit "$target" || {
     echo "❌ merge with $target failed."
     _GFAIL_REASON="merge conflict with $target"
     return 1
