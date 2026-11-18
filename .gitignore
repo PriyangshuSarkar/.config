@@ -38,5 +38,3 @@ lock.mdb
 herdr/*
 !herdr/config.toml
 
-# Herdr app config — ignored for now
-herdr-app/
