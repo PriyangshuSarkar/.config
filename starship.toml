@@ -24,19 +24,19 @@ $character
 
 [directory]
 truncation_length = 4
-style = "bold fg:base bg:secondary"
+style = "fg:base bg:secondary"
 format = "[ 󰉋 $path ]($style)"
 
 [git_status]
-style = "bold fg:white bg:base"
-format = "([ $all_status$ahead_behind ]($style))"
+style = "fg:white bg:base"
+format = "[ $all_status$ahead_behind ]($style)"
 
 [git_branch]
-style = "bold fg:base bg:primary"
+style = "fg:base bg:primary"
 format = "[  $branch ]($style)"
 
 [git_state]
-style = "bold fg:base bg:warning"
+style = "fg:base bg:warning"
 format = "[ ⚡$state( $progress_current/$progress_total) ]($style)"
 
 [fill]
@@ -45,14 +45,14 @@ symbol = "  "
 [time]
 disabled = false
 format = "[ 󰥔 $time ]($style)"
-style = "bold fg:base bg:bright-purple"
+style = "fg:base bg:bright-purple"
 time_format = "%H:%M"
 
 [cmd_duration]
 disabled = false
 min_time = 0
 format = "[ 󱦟 $duration ]($style)"
-style = "bold fg:base bg:bright-yellow"
+style = "fg:base bg:bright-yellow"
 
 # ──────────────────────────────
 # 💻 UI / Visual
