@@ -38,3 +38,6 @@ lock.mdb
 herdr/*
 !herdr/config.toml
 
+
+# Cloned third-party cursor shaders (ghostty-cursor-shaders)
+ghostty/shaders/
