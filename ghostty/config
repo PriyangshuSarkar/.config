@@ -57,7 +57,6 @@ background-blur-radius = 0
 
 window-theme = system
 window-decoration = auto
-window-padding-balance = true
 window-inherit-font-size = true
 macos-non-native-fullscreen = false
 macos-window-buttons = visible
@@ -74,6 +73,23 @@ window-new-tab-position = end
 
 # Save and restore window layout (default macOS behavior)
 window-save-state = default
+
+########################################
+# Window Padding
+########################################
+
+# Center the grid: split leftover space evenly on all sides
+window-padding-balance = true
+
+# No fixed minimum margin
+window-padding-x = 0
+window-padding-y = 0
+
+# Blend the padding into the nearest cell's background
+window-padding-color = extend
+
+# Resize freely (not snapped to whole cells)
+# window-step-resize = false
 
 ########################################
 # 5. Scrolling & Buffer
