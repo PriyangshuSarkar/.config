@@ -1,7 +1,7 @@
 gb() {
   if [ "$1" = "-a" ]; then
-    _grun "🌳" git branch -a
+    _grun "🌳" git branch -avv
   else
-    _grun "🌿" git branch
+    _grun "🌿" git branch -vv
   fi
 }
