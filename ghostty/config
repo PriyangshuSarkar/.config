@@ -29,10 +29,10 @@ font-family = "JetBrains Mono"
 
 font-family = "Symbols Nerd Font"
 
-font-size = 12
+font-size = 15
 
 # Cursor Style
-cursor-style = bar
+cursor-style = block
 cursor-style-blink = false
 
 # Cursor trail (ghostty-cursor-shaders, cloned into ghostty/shaders)
