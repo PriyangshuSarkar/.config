@@ -25,7 +25,7 @@ window-inherit-working-directory = true
 # 2. Font & Cursor Configuration
 ########################################
 
-font-family = "JetBrains Mono"
+font-family = "Iosevka"
 
 font-family = "Symbols Nerd Font"
 
@@ -78,15 +78,16 @@ window-save-state = default
 # Window Padding
 ########################################
 
-# Center the grid: split leftover space evenly on all sides
-window-padding-balance = true
+# Center the grid: split leftover space equally on all four sides
+# (`true` caps top padding and pushes the excess to the bottom; `equal` doesn't)
+window-padding-balance = equal
 
 # No fixed minimum margin
 window-padding-x = 0
 window-padding-y = 0
 
 # Blend the padding into the nearest cell's background
-window-padding-color = extend
+# window-padding-color = extend
 
 # Resize freely (not snapped to whole cells)
 # window-step-resize = false
