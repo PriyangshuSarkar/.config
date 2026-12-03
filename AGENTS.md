@@ -30,11 +30,11 @@ The shell environment is split into modular components:
 - **`shell/local/herdr.sh`** (gitignored, system-specific): Herdr session helpers (`had`, `hkd`)
 
 - **`shell/local/ops_herdr`**: Herdr session script for the ops project — creates a named "ops" session (headless server, then attach) with:
-  - 4 workspaces: `agent`, `api`, `web`, `home` (opens on agent); the sidebar groups each project's agents under its workspace
-  - `agent` runs a single `claude` at ~/Projects/ops so one agent covers both repos (and any git worktrees); its permissions and instructions live in `~/Projects/ops/.claude/settings.local.json` and `~/Projects/ops/CLAUDE.md` (outside this repo)
-  - `api` and `web` each have 2 tabs: `nvim` and `term` (dev server over a shell), for ~/Projects/ops/api and ~/Projects/ops/web
+  - 3 workspaces: `api` (~/Projects/ops/api), `web` (~/Projects/ops/web), `home` (~); the session opens on `home`
+  - `api` and `web` each have 4 tabs built by `setup_project`: `nvim`, `claude` (one agent per project), a plain shell, and the dev server (`npm run start:dev` for api, `npm run dev` for web)
+  - A stopped session is deleted and rebuilt unless `--continue` is passed (restores layout and resumes agents); a running session is just attached
 
-- **`shell/local/battery_herdr`**: Herdr session script for the battery project — same structure as ops with workspaces `agent` (~/Projects/battery), `be` and `fe` (~/Projects/battery/back-end and ~/Projects/battery/front-end) plus `home` (session name: "battery")
+- **`shell/local/battery_herdr`**: Herdr session script for the battery project — same structure as ops with workspaces `be` (~/Projects/battery/back-end), `fe` (~/Projects/battery/front-end) and `home` (session name: "battery")
 
 ### Neovim Configuration
 
@@ -112,8 +112,8 @@ gstash / gstashp # git stash / git stash pop
 ### Herdr
 
 ```bash
-had ops         # Attach to running "ops" herdr session, else build it fresh (agent at ~/Projects/ops, plus api + web)
-had battery     # Same for "battery" (agent at ~/Projects/battery, plus back-end + front-end)
+had ops         # Attach to running "ops" herdr session, else build it fresh (api + web workspaces, each with nvim/claude/shell/dev-server tabs, plus home)
+had battery     # Same for "battery" (be + fe workspaces, plus home)
 had -c ops      # --continue: restore a stopped session as-is (old layout + claude --resume) instead of rebuilding
 hkd ops         # Stop "ops" herdr session (with confirmation); kept on disk for `had -c`
 hkd battery     # Stop "battery" herdr session (with confirmation)
