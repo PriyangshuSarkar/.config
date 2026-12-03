@@ -74,7 +74,7 @@ vimcmd_visual_symbol = "[❮](bold fg:bright-purple)"
 [palettes.terminal]
 primary = "blue"
 secondary = "purple"
-base = "#1e1e2e"
+base = "#1e1e1e"
 muted = "bright-black"
 success = "green"
 warning = "yellow"
