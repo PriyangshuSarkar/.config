@@ -61,7 +61,7 @@ local function build(name)
   local ps = projects[name]
   local created = check(rex.call("session.create", {
     label = name,
-    initial_windows = { { layout = block{ cwd = ps[1].dir, command = { "claude" } } } },
+    initial_windows = { { layout = block{ cwd = ps[1].dir, initial_input = "claude\n" } } },
   }))
   local id, first = created.session_id, created.initial_windows[1].window_id
   -- calls on a session other than the action's own need an attachment
@@ -69,7 +69,7 @@ local function build(name)
   setup(id, ps[1], first)
   for i = 2, #ps do
     local w = check(rex.call("session.new_window", {
-      session_id = id, focus = false, layout = block{ cwd = ps[i].dir, command = { "claude" } },
+      session_id = id, focus = false, layout = block{ cwd = ps[i].dir, initial_input = "claude\n" },
     }))
     setup(id, ps[i], w.window_id)
   end
