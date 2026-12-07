@@ -102,7 +102,10 @@ export VISUAL=nvim
 # Load system-local overrides (not tracked in git)
 # -----------------------------
 if [[ -d "$HOME/.config/shell/local" ]]; then
+  # zsh errors on an unmatched glob (empty dir); null_glob makes it expand to nothing
+  [[ -n "${ZSH_VERSION:-}" ]] && setopt null_glob
   for f in "$HOME/.config/shell/local/"*.sh; do
     [[ -f "$f" ]] && source "$f"
   done
+  [[ -n "${ZSH_VERSION:-}" ]] && unsetopt null_glob
 fi
