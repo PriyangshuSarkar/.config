@@ -39,13 +39,12 @@ local function check(res, err)
   return res
 end
 
--- a floating pane on a window (full-size by default; to start minimised call
--- session.set_layer_state with state = "minimized")
+-- a minimised floating pane on a window
 local function float(id, win, layout)
   local l = check(rex.call("session.new_layer", {
     session_id = id, window_id = win, bounds = { 0, 0, 1, 1 }, layout = layout,
   }))
-  return l
+  check(rex.call("session.set_layer_state", { session_id = id, layer_id = l.layer_id, state = "minimized" }))
 end
 
 -- shell tab + dev float, and nvim float on the claude window

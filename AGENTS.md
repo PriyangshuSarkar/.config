@@ -29,7 +29,7 @@ The shell environment is split into modular components:
 
 - **`shell/aliases/rex.sh`**: `rad`/`rkd` shell functions wrapping `rex do rad|rkd project=<name>`.
 
-- **`rex/init.lua`**: Rex config (reload keybinding; loads `rex/projects.lua` via `require`). **`rex/projects.lua`** defines two custom actions, `rad` and `rkd` (Lua, `rex.action`). `rad` opens a project session (`ops`: api + web, `battery`: be + fe), building it first if missing: per project a `claude` tab with a minimised floating `nvim` pane, and a shell tab with a minimised floating pane running the dev server (`npm run start:dev` for api/be, `npm run dev` for web/fe). `rkd` kills a project session permanently. Both ask via a picker, or take `project=<name>` from the CLI. Sessions other than the action's own need `session.attach` before API calls (see `build` in the file).
+- **`rex/init.lua`**: Rex config (reload keybinding; loads `rex/projects.lua` via `require`). **`rex/projects.lua`** defines two custom actions, `rad` and `rkd` (Lua, `rex.action`). `rad` opens a project session (`ops`: api + web, `battery`: be + fe), building it first if missing: per project a `claude` tab with a minimised floating `nvim` pane, and a shell tab with a minimised floating pane running the dev server (`npm run start:dev` for api/be, `npm run dev` for web/fe). Floating panes restore full-window. `claude`, `nvim` and the dev server are typed into a shell (`initial_input`) rather than run as the pane program, so quitting one leaves a shell prompt instead of closing the pane. `rkd` kills a project session permanently. Both ask via a picker, or take `project=<name>` from the CLI. Sessions other than the action's own need `session.attach` before API calls (see `build` in the file).
 
 ### Neovim Configuration
 
