@@ -33,6 +33,17 @@ if [ "$SHELL_TYPE" = "bash" ]; then
 
   command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
   command -v starship >/dev/null 2>&1 && eval "$(starship init bash)"
+
+  # fzf
+  FZF_PREFIX=/opt/homebrew/opt/fzf
+  [[ -f $FZF_PREFIX/shell/key-bindings.bash ]] && source "$FZF_PREFIX/shell/key-bindings.bash"
+  [[ -f $FZF_PREFIX/shell/completion.bash ]] && source "$FZF_PREFIX/shell/completion.bash"
+
+  # OPAM
+  [[ -r "$HOME/.opam/opam-init/init.sh" ]] && source "$HOME/.opam/opam-init/init.sh" >/dev/null 2>&1
+
+  # Mole shell completion
+  if output="$(mole completion bash 2>/dev/null)"; then eval "$output"; fi
 fi
 
 # -----------------------------

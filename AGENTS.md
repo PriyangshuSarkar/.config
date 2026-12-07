@@ -126,7 +126,7 @@ nvim --headless "+TSUpdate" "+qall"
 - **Vi mode everywhere**: Shell and nvim use vi keybindings
 - **Theme**: Catppuccin Mocha is the exclusive theme across all tools (ANSI-based tools inherit it from Ghostty) for visual consistency.
 - **Shell compatibility**: `shell.sh` and the alias files must remain compatible with both Bash and Zsh; Zsh-only features are conditionally wrapped
-- **Zsh branch completions**: `gsw`, `gdel`, `gn` autocomplete branch names via `_git_branch_completion`
+- **Branch completions** (zsh and bash): `gsw`, `gdel`, `gn` autocomplete branch names via `_git_branch_completion`
 - **Git commit style**: Must match [git-cz](https://github.com/streamich/git-cz) output exactly — see [Commit Message Rules](#commit-message-rules)
 - **Preferred package managers**: bun (Node.js), brew (macOS packages)
 - **Untracked directories**: `cursor/` and `ngrok/` are intentionally untracked; do not add them to git
