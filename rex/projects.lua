@@ -1,0 +1,109 @@
+-- ===============================
+-- project sessions: rad / rkd
+-- ===============================
+-- Each project gets a claude tab (with a minimised floating nvim) and a
+-- shell tab (with a minimised floating dev server). `rex do rad project=ops`
+-- works from a shell too; without `project` a picker asks.
+local home = os.getenv("HOME")
+local projects = {
+  ops = {
+    { dir = home .. "/Projects/ops/api", dev = "npm run start:dev" },
+    { dir = home .. "/Projects/ops/web", dev = "npm run dev" },
+  },
+  battery = {
+    { dir = home .. "/Projects/battery/back-end", dev = "npm run start:dev" },
+    { dir = home .. "/Projects/battery/front-end", dev = "npm run dev" },
+  },
+}
+
+local function names()
+  local out = {}
+  for name in pairs(projects) do out[#out + 1] = name end
+  table.sort(out)
+  return out
+end
+
+local function block(opts)
+  return rex.layout.block{ flavor = "com.superlogical.terminal.shell", options = opts }
+end
+
+local function find_session(name)
+  local r = rex.call("session.list")
+  for _, s in ipairs(r and r.sessions or {}) do
+    if s.label == name then return s.session_id end
+  end
+end
+
+local function check(res, err)
+  if err ~= nil then error(err, 0) end
+  return res
+end
+
+-- a floating pane on a window (full-size by default; to start minimised call
+-- session.set_layer_state with state = "minimized")
+local function float(id, win, layout)
+  local l = check(rex.call("session.new_layer", {
+    session_id = id, window_id = win, bounds = { 0, 0, 1, 1 }, layout = layout,
+  }))
+  return l
+end
+
+-- shell tab + dev float, and nvim float on the claude window
+local function setup(id, p, claude_win)
+  float(id, claude_win, block{ cwd = p.dir, initial_input = "nvim\n" })
+  local w = check(rex.call("session.new_window", {
+    session_id = id, focus = false, layout = block{ cwd = p.dir },
+  }))
+  float(id, w.window_id, block{ cwd = p.dir, initial_input = p.dev .. "\n" })
+end
+
+local function build(name)
+  local ps = projects[name]
+  local created = check(rex.call("session.create", {
+    label = name,
+    initial_windows = { { layout = block{ cwd = ps[1].dir, command = { "claude" } } } },
+  }))
+  local id, first = created.session_id, created.initial_windows[1].window_id
+  -- calls on a session other than the action's own need an attachment
+  check(rex.call("session.attach", { session_id = id }))
+  setup(id, ps[1], first)
+  for i = 2, #ps do
+    local w = check(rex.call("session.new_window", {
+      session_id = id, focus = false, layout = block{ cwd = ps[i].dir, command = { "claude" } },
+    }))
+    setup(id, ps[i], w.window_id)
+  end
+  rex.call("session.detach", { session_id = id })
+  return id, first
+end
+
+rex.action{
+  name  = "rad",
+  title = "Open Project Session",
+  args  = { project = "string?" },
+  run   = function(ctx, args)
+    local name = args.project or rex.ui.pick{ title = "Open project", items = names() }
+    if name == nil then return end
+    if projects[name] == nil then error("unknown project: " .. name, 0) end
+    local id, win = find_session(name), nil
+    if id == nil then id, win = build(name) end
+    rex.client.queue("session.select", { session_id = id, window_id = win })
+  end,
+}
+
+rex.action{
+  name  = "rkd",
+  title = "Kill Project Session",
+  args  = { project = "string?" },
+  run   = function(ctx, args)
+    local name = args.project or rex.ui.pick{ title = "Kill project", items = names() }
+    if name == nil then return end
+    local id = find_session(name)
+    if id == nil then return end
+    local ok = args.project ~= nil or rex.ui.pick{ title = "Kill '" .. name .. "'?", items = { "Kill", "Cancel" } } == "Kill"
+    if ok then
+      check(rex.call("session.attach", { session_id = id }))
+      check(rex.call("session.destroy", { session_id = id }))
+    end
+  end,
+}

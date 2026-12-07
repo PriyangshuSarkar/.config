@@ -27,7 +27,9 @@ The shell environment is split into modular components:
   - `gsw.sh`, `gn.sh`, `gb.sh`, `gd.sh`, `gr.sh`, `gdel.sh`, `gp.sh`, `gsy.sh` (with its private helpers), `completion.sh`
   - `gsy` - branch sync that merges in the remote tracking branch and an optional extra branch; `--all` syncs every local branch
 
-- **`shell/aliases/rex.sh`** (tracked): Rex session helpers `rad` and `rkd`. `rad ops` / `rad battery` builds a Rex session of that name (if missing) with, per project (ops: api + web, battery: be + fe), three tabs: `claude`, `nvim`, and a shell tab with a minimised floating pane running the dev server (`npm run start:dev` for api/be, `npm run dev` for web/fe). It opens on the first project's `claude` tab. Tabs are unnamed (Rex names them). `rad` selects the session via the `session.select` client action, which needs Rex Remote Control (otherwise it prints a hint). `rkd` kills the session permanently (`rex kill`).
+- **`shell/aliases/rex.sh`**: `rad`/`rkd` shell functions wrapping `rex do rad|rkd project=<name>`.
+
+- **`rex/init.lua`**: Rex config (reload keybinding; loads `rex/projects.lua` via `require`). **`rex/projects.lua`** defines two custom actions, `rad` and `rkd` (Lua, `rex.action`). `rad` opens a project session (`ops`: api + web, `battery`: be + fe), building it first if missing: per project a `claude` tab with a minimised floating `nvim` pane, and a shell tab with a minimised floating pane running the dev server (`npm run start:dev` for api/be, `npm run dev` for web/fe). `rkd` kills a project session permanently. Both ask via a picker, or take `project=<name>` from the CLI. Sessions other than the action's own need `session.attach` before API calls (see `build` in the file).
 
 ### Neovim Configuration
 
@@ -96,11 +98,11 @@ gstash / gstashp # git stash / git stash pop
 ### Rex sessions
 
 ```bash
-rad ops         # Open the "ops" Rex session, building it first if missing (api + web: claude, nvim, dev-server tabs)
-rad battery     # Same for "battery" (be + fe)
-rkd ops         # Kill the "ops" Rex session (with confirmation, permanent)
-rkd battery     # Kill the "battery" Rex session (with confirmation, permanent)
+rad ops          # Open the "ops" session, building it first if missing (omit the name for a picker)
+rkd battery      # Kill the "battery" session (asks y/N in the shell, permanent)
 ```
+
+Also available in the Rex command palette as "Open Project Session" / "Kill Project Session" (rkd asks to confirm there).
 
 ### System Maintenance
 
