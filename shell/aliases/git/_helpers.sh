@@ -4,7 +4,7 @@
 _grun() {
   local emoji="$1"
   shift
-  echo "$emoji \$ $*"
+  printf '%s $ %s\n' "$emoji" "$*"
   "$@"
 }
 

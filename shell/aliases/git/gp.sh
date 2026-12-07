@@ -36,14 +36,14 @@ _gp_branch() {
   else
     git push origin "$branch" >"$log" 2>&1
     rc=$?
-    cat "$log"
+    command cat "$log"
   fi
   if [ "$rc" -ne 0 ]; then
     echo "⚠️  failed to push '$branch'."
     local clean
     clean=$(sed -E 's/^\^D//; s/\x1b\[[0-9;]*[A-Za-z]//g' "$log" | tr -d '\r\004')
-    _GFAIL_REASON=$(echo "$clean" | grep -m1 -E 'rejected|error:|fatal:|FAIL |failed|✖|❌')
-    [ -n "$_GFAIL_REASON" ] || _GFAIL_REASON=$(echo "$clean" | grep -v '^[[:space:]]*$' | tail -n 1)
+    _GFAIL_REASON=$(printf '%s\n' "$clean" | grep -m1 -E 'rejected|error:|fatal:|FAIL |failed|✖|❌')
+    [ -n "$_GFAIL_REASON" ] || _GFAIL_REASON=$(printf '%s\n' "$clean" | grep -v '^[[:space:]]*$' | tail -n 1)
   fi
   rm -f "$log"
   return "$rc"
