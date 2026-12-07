@@ -36,6 +36,8 @@ The shell environment is split into modular components:
 
 - **`shell/local/battery_herdr`**: Herdr session script for the battery project — same structure as ops with workspaces `be` (~/Projects/battery/back-end), `fe` (~/Projects/battery/front-end) and `home` (session name: "battery")
 
+- **`shell/aliases/rex.sh`** (tracked): Rex session helpers `rad` and `rkd` (the Rex counterparts of `had`/`hkd`). `rad ops` / `rad battery` builds a Rex session of that name (if missing) with, per project (ops: api + web, battery: be + fe), three tabs: `claude`, `nvim`, and a shell tab with a minimised floating pane running the dev server (`npm run start:dev` for api/be, `npm run dev` for web/fe). It opens on the first project's `claude` tab. Tabs are unnamed (Rex names them). `rad` selects the session via the `session.select` client action, which needs Rex Remote Control (otherwise it prints a hint). `rkd` kills the session permanently (`rex kill`).
+
 ### Neovim Configuration
 
 LazyVim-based setup using lazy.nvim plugin manager:
@@ -117,6 +119,15 @@ had battery     # Same for "battery" (be + fe workspaces, plus home)
 had -c ops      # --continue: restore a stopped session as-is (old layout + claude --resume) instead of rebuilding
 hkd ops         # Stop "ops" herdr session (with confirmation); kept on disk for `had -c`
 hkd battery     # Stop "battery" herdr session (with confirmation)
+```
+
+### Rex sessions
+
+```bash
+rad ops         # Open the "ops" Rex session, building it first if missing (api + web: claude, nvim, dev-server tabs)
+rad battery     # Same for "battery" (be + fe)
+rkd ops         # Kill the "ops" Rex session (with confirmation, permanent)
+rkd battery     # Kill the "battery" Rex session (with confirmation, permanent)
 ```
 
 ### System Maintenance
