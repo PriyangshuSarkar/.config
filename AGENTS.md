@@ -27,16 +27,7 @@ The shell environment is split into modular components:
   - `gsw.sh`, `gn.sh`, `gb.sh`, `gd.sh`, `gr.sh`, `gdel.sh`, `gp.sh`, `gsy.sh` (with its private helpers), `completion.sh`
   - `gsy` - branch sync that merges in the remote tracking branch and an optional extra branch; `--all` syncs every local branch
 
-- **`shell/local/herdr.sh`** (gitignored, system-specific): Herdr session helpers (`had`, `hkd`)
-
-- **`shell/local/ops_herdr`**: Herdr session script for the ops project — creates a named "ops" session (headless server, then attach) with:
-  - 3 workspaces: `api` (~/Projects/ops/api), `web` (~/Projects/ops/web), `home` (~); the session opens on `home`
-  - `api` and `web` each have 4 tabs built by `setup_project`: `nvim`, `claude` (one agent per project), a plain shell, and the dev server (`npm run start:dev` for api, `npm run dev` for web)
-  - A stopped session is deleted and rebuilt unless `--continue` is passed (restores layout and resumes agents); a running session is just attached
-
-- **`shell/local/battery_herdr`**: Herdr session script for the battery project — same structure as ops with workspaces `be` (~/Projects/battery/back-end), `fe` (~/Projects/battery/front-end) and `home` (session name: "battery")
-
-- **`shell/aliases/rex.sh`** (tracked): Rex session helpers `rad` and `rkd` (the Rex counterparts of `had`/`hkd`). `rad ops` / `rad battery` builds a Rex session of that name (if missing) with, per project (ops: api + web, battery: be + fe), three tabs: `claude`, `nvim`, and a shell tab with a minimised floating pane running the dev server (`npm run start:dev` for api/be, `npm run dev` for web/fe). It opens on the first project's `claude` tab. Tabs are unnamed (Rex names them). `rad` selects the session via the `session.select` client action, which needs Rex Remote Control (otherwise it prints a hint). `rkd` kills the session permanently (`rex kill`).
+- **`shell/aliases/rex.sh`** (tracked): Rex session helpers `rad` and `rkd`. `rad ops` / `rad battery` builds a Rex session of that name (if missing) with, per project (ops: api + web, battery: be + fe), three tabs: `claude`, `nvim`, and a shell tab with a minimised floating pane running the dev server (`npm run start:dev` for api/be, `npm run dev` for web/fe). It opens on the first project's `claude` tab. Tabs are unnamed (Rex names them). `rad` selects the session via the `session.select` client action, which needs Rex Remote Control (otherwise it prints a hint). `rkd` kills the session permanently (`rex kill`).
 
 ### Neovim Configuration
 
@@ -45,17 +36,8 @@ LazyVim-based setup using lazy.nvim plugin manager:
 - **Entry point**: `nvim/init.lua` loads `config.lazy`
 - **Structure**: `nvim/lua/config/` contains core config (autocmds, keymaps, options)
 - **Plugins**: `nvim/lua/plugins/` contains custom plugin configurations
-- **Key plugins**: colorscheme, git integration, formatting, edger (only loaded inside Herdr), lualine
+- **Key plugins**: colorscheme, git integration, formatting, lualine
 
-### Herdr Configuration
-
-Herdr (terminal workspace manager for AI agents) replaces tmux.
-
-- **Config file**: `herdr/config.toml` — the only tracked file in `herdr/`; sessions, sockets, logs and installed plugins are gitignored
-- **Theme**: built-in `catppuccin`
-- **Plugins**: `edger` (installed with `herdr plugin install suderman/edger`)
-- **Keybindings**: default prefix `ctrl+b`; `ctrl+h/j/k/l` run edger's `bin/edger` (path looked up in `herdr/plugins.json`): forward to nvim when it is in the foreground, otherwise move pane focus; at a tab edge `ctrl+h/l` cross into the previous/next tab and `ctrl+j/k` into the adjacent workspace (a quick double press at the last tab/workspace creates a new one). nvim maps the same keys to `:EdgerLeft` etc. (`nvim/lua/plugins/edger.lua`)
-- **Reload config**: `prefix+shift+r` or `herdr server reload-config`
 
 ### Other Key Configurations
 
@@ -72,7 +54,6 @@ Runs with 10-minute timeout per operation and updates:
 - Homebrew (update, upgrade, cleanup)
 - Bun and npm global packages
 - Neovim plugins (Lazy sync/update, Mason, MasonToolsUpdate, TSUpdate)
-- Herdr plugins (`herdr plugin update`)
 - Yazi packages
 
 **Log location**: `~/Library/Logs/sysupdate.log` (overwritten on each run)
@@ -111,15 +92,6 @@ gd              # Show both unstaged and staged diffs
 gstash / gstashp # git stash / git stash pop
 ```
 
-### Herdr
-
-```bash
-had ops         # Attach to running "ops" herdr session, else build it fresh (api + web workspaces, each with nvim/claude/shell/dev-server tabs, plus home)
-had battery     # Same for "battery" (be + fe workspaces, plus home)
-had -c ops      # --continue: restore a stopped session as-is (old layout + claude --resume) instead of rebuilding
-hkd ops         # Stop "ops" herdr session (with confirmation); kept on disk for `had -c`
-hkd battery     # Stop "battery" herdr session (with confirmation)
-```
 
 ### Rex sessions
 
@@ -149,7 +121,7 @@ nvim --headless "+TSUpdate" "+qall"
 
 ## Important Notes
 
-- **Vi mode everywhere**: Shell, nvim, and herdr copy mode all use vi keybindings
+- **Vi mode everywhere**: Shell and nvim use vi keybindings
 - **Theme**: Catppuccin Mocha is the exclusive theme across all tools (ANSI-based tools inherit it from Ghostty) for visual consistency.
 - **Shell compatibility**: `shell.sh` and the alias files must remain compatible with both Bash and Zsh; Zsh-only features are conditionally wrapped
 - **Zsh branch completions**: `gsw`, `gdel`, `gn` autocomplete branch names via `_git_branch_completion`

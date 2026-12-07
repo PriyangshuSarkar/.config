@@ -84,11 +84,6 @@ if command -v nvim >/dev/null 2>&1; then
   run_cmd "nvim remote plugins update" nvim --headless "+UpdateRemotePlugins" "+qall"
 fi
 
-# --- herdr plugins ---
-if command -v herdr >/dev/null 2>&1; then
-  run_cmd "herdr plugin update" herdr plugin update --yes
-fi
-
 # --- ya ---
 if command -v ya >/dev/null 2>&1; then
   run_cmd "ya pkg upgrade" ya pkg upgrade
