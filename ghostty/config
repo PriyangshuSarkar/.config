@@ -25,7 +25,7 @@ window-inherit-working-directory = true
 # 2. Font & Cursor Configuration
 ########################################
 
-font-family = "Iosevka"
+font-family = "JetBrains Mono"
 
 font-family = "Symbols Nerd Font"
 
