@@ -46,6 +46,7 @@ LazyVim-based setup using lazy.nvim plugin manager:
 - **Starship prompt**: `starship.toml` (repo root) — ANSI terminal colors (inherits the Ghostty Catppuccin Mocha palette); initialized in `shell/shell.sh` (`starship init bash`/`zsh`)
 - **LazyGit**: `lazygit/` — generic terminal colors (no custom theme)
 - **Aerospace**: macOS window manager, `aerospace/aerospace.toml`
+- **Global agent rules**: `agents/AGENTS.md` is the single source of truth for rules every agent follows (currently: run commands in Rex panes). `~/.agents/AGENTS.md` symlinks to it; `~/.claude/CLAUDE.md` and `~/.gemini/GEMINI.md` `@import` that path; `~/.codex/AGENTS.md` symlinks to it. Edit only `agents/AGENTS.md`.
 
 ## System Update Automation
 
