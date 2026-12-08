@@ -4,8 +4,10 @@ Global rule for every agent in every repo. Source of truth:
 `~/.config/agents/AGENTS.md` (git-tracked). Edit it there only.
 
 Applies when running inside Rex (`REX_BLOCK` is set, or `rex whoami --json`
-succeeds). Otherwise use the built-in shell as usual. Load the `rex` skill
-first; if it is missing, run `rex skill show`.
+succeeds). Otherwise use the built-in shell as usual. Before the first `rex`
+command, load the `/rex` skill (the Skill tool with `skill: "rex"`) and follow
+it for command syntax; this file only adds policy. If the skill is missing, run
+`rex skill show` to read the same guide.
 
 ## What goes through Rex
 
