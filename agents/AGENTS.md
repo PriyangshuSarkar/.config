@@ -18,9 +18,11 @@ read-only lookups (`ls`, `cat`, `rg`, `git status|diff|log`).
 
 ## One-off commands: split, run, close
 
-1. Find a pane for this repo: `rex block ls --json` and
-   `rex session inspect --json`; match a pane whose cwd is the repo root
-   (`git rev-parse --show-toplevel`).
+1. Find a pane for this repo: list blocks with `rex block ls --json`, then for
+   each run `rex block call -b <block> process` and read `.foreground.cwd`
+   (`pwd` returns nothing, and `block ls` has no cwd). Match the repo root
+   (`git rev-parse --show-toplevel`) or a subdirectory of it. Prefer a pane
+   whose foreground is a shell (`zsh`/`bash`); skip your own pane.
 2. Pane found: `rex split -b <block> --split=below -c <root> --focus=false --wait --json -- <cmd>`.
    None found: `rex run -c <root> --focus=false --wait --json -- <cmd>`.
 3. Read the result with `rex capture -b <new-block> --trim` (use the exit status
