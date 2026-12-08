@@ -5,6 +5,17 @@
 -- shell tab (with a minimised floating dev server). `rex do rad project=ops`
 -- works from a shell too; without `project` a picker asks.
 local home = os.getenv("HOME")
+
+---@class rex.Repo
+---@field dir string absolute path of the repo
+---@field dev string dev-server command typed into the shell float
+
+---@class rex.ProjectArgs
+---@field project string? project name; a picker asks when nil
+
+---@alias rex.Layout table opaque layout node from rex.layout.block
+
+---@type table<string, rex.Repo[]>
 local projects = {
   ops = {
     { dir = home .. "/Projects/ops/api", dev = "npm run start:dev" },
@@ -16,6 +27,7 @@ local projects = {
   },
 }
 
+---@return string[]
 local function names()
   local out = {}
   for name in pairs(projects) do out[#out + 1] = name end
@@ -23,10 +35,14 @@ local function names()
   return out
 end
 
+---@param opts { cwd: string, initial_input: string? }
+---@return rex.Layout
 local function block(opts)
   return rex.layout.block{ flavor = "com.superlogical.terminal.shell", options = opts }
 end
 
+---@param name string
+---@return string? session_id
 local function find_session(name)
   local r = rex.call("session.list")
   for _, s in ipairs(r and r.sessions or {}) do
@@ -34,12 +50,19 @@ local function find_session(name)
   end
 end
 
+---@generic T
+---@param res T
+---@param err string?
+---@return T
 local function check(res, err)
   if err ~= nil then error(err, 0) end
   return res
 end
 
 -- a minimised floating pane on a window
+---@param id string session id
+---@param win string window id
+---@param layout rex.Layout
 local function float(id, win, layout)
   local l = check(rex.call("session.new_layer", {
     session_id = id, window_id = win, bounds = { 0, 0, 1, 1 }, layout = layout,
@@ -48,6 +71,9 @@ local function float(id, win, layout)
 end
 
 -- shell tab + dev float, and nvim float on the claude window
+---@param id string session id
+---@param p rex.Repo
+---@param claude_win string window id of the repo's claude tab
 local function setup(id, p, claude_win)
   float(id, claude_win, block{ cwd = p.dir, initial_input = "nvim\n" })
   local w = check(rex.call("session.new_window", {
@@ -56,6 +82,9 @@ local function setup(id, p, claude_win)
   float(id, w.window_id, block{ cwd = p.dir, initial_input = p.dev .. "\n" })
 end
 
+---@param name string
+---@return string session_id
+---@return string first_window_id
 local function build(name)
   local ps = projects[name]
   local created = check(rex.call("session.create", {
@@ -80,6 +109,8 @@ rex.action{
   name  = "rad",
   title = "Open Project Session",
   args  = { project = "string?" },
+  ---@param ctx table
+  ---@param args rex.ProjectArgs
   run   = function(ctx, args)
     local name = args.project or rex.ui.pick{ title = "Open project", items = names() }
     if name == nil then return end
@@ -94,6 +125,8 @@ rex.action{
   name  = "rkd",
   title = "Kill Project Session",
   args  = { project = "string?" },
+  ---@param ctx table
+  ---@param args rex.ProjectArgs
   run   = function(ctx, args)
     local name = args.project or rex.ui.pick{ title = "Kill project", items = names() }
     if name == nil then return end
