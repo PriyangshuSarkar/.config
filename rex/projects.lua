@@ -101,7 +101,6 @@ local function build(name)
     }))
     setup(id, ps[i], w.window_id)
   end
-  rex.call("session.detach", { session_id = id })
   return id, first
 end
 
@@ -116,8 +115,11 @@ rex.action{
     if name == nil then return end
     if projects[name] == nil then error("unknown project: " .. name, 0) end
     local id, win = find_session(name), nil
-    if id == nil then id, win = build(name) end
+    local built = id == nil
+    if built then id, win = build(name) end
     rex.client.queue("session.select", { session_id = id, window_id = win })
+    -- detaching inside build() dropped the targeted client, so queue first
+    if built then rex.call("session.detach", { session_id = id }) end
   end,
 }
 
