@@ -11,6 +11,8 @@
 -- directory from which Neovim was launched, regardless of later :cd changes.
 local project_root = vim.fn.getcwd()
 
+---@param mode "v"|"n" "v" copies the '< '> line range, "n" the cursor line
+---@param abs boolean copy the absolute path instead of the project-relative one
 local function copy_context(mode, abs)
   local file_abs = vim.fn.expand("%:p")
   if file_abs == "" then
@@ -54,10 +56,12 @@ local function copy_context(mode, abs)
 end
 
 -- Ex commands
+---@param opts vim.api.keyset.create_user_command.command_args
 vim.api.nvim_create_user_command("CopyContext", function(opts)
   copy_context(opts.range > 0 and "v" or "n", false)
 end, { range = true, desc = "Copy relative path:line(s) to clipboard" })
 
+---@param opts vim.api.keyset.create_user_command.command_args
 vim.api.nvim_create_user_command("CopyContextAbs", function(opts)
   copy_context(opts.range > 0 and "v" or "n", true)
 end, { range = true, desc = "Copy absolute path:line(s) to clipboard" })
@@ -87,6 +91,8 @@ end, { desc = "Copy absolute context path:lines" })
 -- <leader>cb (normal)  – uncomment the /* ... */ block under the cursor
 -- <leader>cb (visual)  – wrap the selection in /** ... */, or unwrap if it already is one
 
+---@param l1 integer first line (1-indexed)
+---@param l2 integer last line (1-indexed, inclusive)
 local function toggle_block_comment(l1, l2)
   local lines = vim.api.nvim_buf_get_lines(0, l1 - 1, l2, false)
   local indent = lines[1]:match("^%s*")

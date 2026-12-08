@@ -9,7 +9,9 @@ vim.g.autoformat = true
 vim.g.python3_host_prog = vim.fn.stdpath("data") .. "/python-host/bin/python"
 
 -- gem's bin dir isn't on PATH, so ask gem for it (async to keep startup fast)
-pcall(vim.system, { "gem", "environment", "gemdir" }, { text = true }, vim.schedule_wrap(function(result)
+pcall(vim.system, { "gem", "environment", "gemdir" }, { text = true }, vim.schedule_wrap(
+  ---@param result vim.SystemCompleted
+  function(result)
   if result.code == 0 then
     vim.g.ruby_host_prog = vim.trim(result.stdout) .. "/bin/neovim-ruby-host"
   end

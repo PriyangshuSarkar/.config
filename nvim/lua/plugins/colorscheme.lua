@@ -2,6 +2,7 @@
 -- COLORSCHEME CONFIGURATION
 -- ===============================
 
+---@type LazySpec
 return {
   {
     "catppuccin/nvim",
