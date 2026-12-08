@@ -8,7 +8,7 @@
 # app, which a bare CLI call can't do ("no client is targeted").
 _rexdo() {
   local action="$1" project="$2" client
-  client=$(rex client ls --json | jq -r 'first(.clients[] | select(.info.kind == "app")).client_id')
+  client=$(rex client ls --json | jq -r 'first(.clients[] | select(.info.kind == "app" and .connection_state == "connected")).client_id')
   rex -C "$client" do "$action" ${project:+project="$project"}
 }
 
