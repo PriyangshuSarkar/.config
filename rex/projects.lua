@@ -1,8 +1,8 @@
 -- ===============================
 -- project sessions: rad / rkd
 -- ===============================
--- Each project gets a claude tab (with a minimised floating nvim) and a
--- shell tab (with a minimised floating dev server). `rex do rad project=ops`
+-- Each project gets a claude tab and a second tab with nvim | shell split
+-- side by side plus a minimised floating dev server. `rex do rad project=ops`
 -- works from a shell too; without `project` a picker asks.
 local home = os.getenv("HOME")
 
@@ -70,14 +70,17 @@ local function float(id, win, layout)
   check(rex.call("session.set_layer_state", { session_id = id, layer_id = l.layer_id, state = "minimized" }))
 end
 
--- shell tab + dev float, and nvim float on the claude window
+-- nvim | shell tab (side by side) + dev float
 ---@param id string session id
 ---@param p rex.Repo
----@param claude_win string window id of the repo's claude tab
-local function setup(id, p, claude_win)
-  float(id, claude_win, block{ cwd = p.dir, initial_input = "nvim\n" })
+local function setup(id, p)
   local w = check(rex.call("session.new_window", {
-    session_id = id, focus = false, layout = block{ cwd = p.dir },
+    session_id = id, focus = false,
+    layout = rex.layout.split{
+      direction = "horizontal",
+      before = block{ cwd = p.dir, initial_input = "nvim\n" },
+      after = block{ cwd = p.dir },
+    },
   }))
   float(id, w.window_id, block{ cwd = p.dir, initial_input = p.dev .. "\n" })
 end
@@ -94,12 +97,12 @@ local function build(name)
   local id, first = created.session_id, created.initial_windows[1].window_id
   -- calls on a session other than the action's own need an attachment
   check(rex.call("session.attach", { session_id = id }))
-  setup(id, ps[1], first)
+  setup(id, ps[1])
   for i = 2, #ps do
-    local w = check(rex.call("session.new_window", {
+    check(rex.call("session.new_window", {
       session_id = id, focus = false, layout = block{ cwd = ps[i].dir, initial_input = "claude\n" },
     }))
-    setup(id, ps[i], w.window_id)
+    setup(id, ps[i])
   end
   return id, first
 end
