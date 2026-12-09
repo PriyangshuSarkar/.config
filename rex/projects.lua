@@ -118,9 +118,9 @@ rex.action{
     local id, win = find_session(name), nil
     local built = id == nil
     if built then id, win = build(name) end
+    -- no session.detach here: run from the palette the attached stream is the
+    -- app's own, and detaching it makes the app's terminals fail with 409
     rex.client.queue("session.select", { session_id = id, window_id = win })
-    -- detaching inside build() dropped the targeted client, so queue first
-    if built then rex.call("session.detach", { session_id = id }) end
     -- a returned value is the only thing the CLI prints, so keep it to one line
     if not built then return "♻️  opened '" .. name .. "'" end
     local repos = {}
