@@ -121,6 +121,11 @@ rex.action{
     rex.client.queue("session.select", { session_id = id, window_id = win })
     -- detaching inside build() dropped the targeted client, so queue first
     if built then rex.call("session.detach", { session_id = id }) end
+    -- a returned value is the only thing the CLI prints, so keep it to one line
+    if not built then return "♻️  opened '" .. name .. "'" end
+    local repos = {}
+    for _, p in ipairs(projects[name]) do repos[#repos + 1] = p.dir:match("[^/]+$") end
+    return "✨ built and opened '" .. name .. "' (" .. table.concat(repos, ", ") .. ")"
   end,
 }
 
@@ -134,11 +139,13 @@ rex.action{
     local name = args.project or rex.ui.pick{ title = "Kill project", items = names() }
     if name == nil then return end
     local id = find_session(name)
-    if id == nil then return end
+    if id == nil then return "ℹ️  no '" .. name .. "' session running" end
     local ok = args.project ~= nil or rex.ui.pick{ title = "Kill '" .. name .. "'?", items = { "Kill", "Cancel" } } == "Kill"
     if ok then
       check(rex.call("session.attach", { session_id = id }))
       check(rex.call("session.destroy", { session_id = id }))
+      return "💀 killed '" .. name .. "'"
     end
+    return "🚫 '" .. name .. "' not killed"
   end,
 }
