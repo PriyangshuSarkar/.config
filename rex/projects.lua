@@ -1,8 +1,8 @@
 -- ===============================
 -- project sessions: rad / rkd
 -- ===============================
--- Each project gets a claude tab and a second tab with nvim | shell split
--- side by side plus a minimised floating dev server. `rex do rad project=ops`
+-- Each project gets a claude tab and a second tab with a shell
+-- plus a minimised floating dev server. `rex do rad project=ops`
 -- works from a shell too; without `project` a picker asks.
 local home = os.getenv("HOME")
 
@@ -70,15 +70,13 @@ local function float(id, win, layout)
   check(rex.call("session.set_layer_state", { session_id = id, layer_id = l.layer_id, state = "minimized" }))
 end
 
--- nvim | shell tab (side by side) + dev float
+-- shell tab + dev float
 ---@param id string session id
 ---@param p rex.Repo
 local function setup(id, p)
   local w = check(rex.call("session.new_window", {
     session_id = id, focus = false,
-    layout = rex.layout.horizontal(0.5,
-      block{ cwd = p.dir, initial_input = "nvim\n" },
-      block{ cwd = p.dir }),
+    layout = block{ cwd = p.dir },
   }))
   float(id, w.window_id, block{ cwd = p.dir, initial_input = p.dev .. "\n" })
 end
