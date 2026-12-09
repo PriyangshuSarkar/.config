@@ -3,8 +3,7 @@
 -- ===============================
 -- Each project gets a claude tab and a second tab with nvim | shell split
 -- side by side plus a minimised floating dev server. `rex do rad project=ops`
--- works from a shell too; without `project` a picker asks. The session id is
--- the project name (its label), used to create, find and kill the session.
+-- works from a shell too; without `project` a picker asks.
 local home = os.getenv("HOME")
 
 ---@class rex.Repo
@@ -42,21 +41,13 @@ local function block(opts)
   return rex.layout.block{ flavor = "com.superlogical.terminal.shell", options = opts }
 end
 
--- Rex assigns session ids itself, so the label is the fixed id: one project
--- name, one label. Create, open and kill all go through this.
 ---@param name string
----@return string
-local function session_label(name) return name end
-
----@param name string
----@return string[] session_ids every session carrying the project's label
-local function find_sessions(name)
-  local out = {}
+---@return string? session_id
+local function find_session(name)
   local r = rex.call("session.list")
   for _, s in ipairs(r and r.sessions or {}) do
-    if s.label == session_label(name) then out[#out + 1] = s.session_id end
+    if s.label == name then return s.session_id end
   end
-  return out
 end
 
 ---@generic T
@@ -98,8 +89,7 @@ end
 local function build(name)
   local ps = projects[name]
   local created = check(rex.call("session.create", {
-    label = session_label(name),
-    idempotency_key = "rad:" .. name, -- blocks a rapid double-build
+    label = name,
     initial_windows = { { layout = block{ cwd = ps[1].dir, initial_input = "claude\n" } } },
   }))
   local id, first = created.session_id, created.initial_windows[1].window_id
@@ -125,7 +115,7 @@ rex.action{
     local name = args.project or rex.ui.pick{ title = "Open project", items = names() }
     if name == nil then return end
     if projects[name] == nil then error("unknown project: " .. name, 0) end
-    local id, win = find_sessions(name)[1], nil
+    local id, win = find_session(name), nil
     local built = id == nil
     if built then id, win = build(name) end
     rex.client.queue("session.select", { session_id = id, window_id = win })
@@ -143,14 +133,12 @@ rex.action{
   run   = function(ctx, args)
     local name = args.project or rex.ui.pick{ title = "Kill project", items = names() }
     if name == nil then return end
-    local ids = find_sessions(name)
-    if #ids == 0 then return end
+    local id = find_session(name)
+    if id == nil then return end
     local ok = args.project ~= nil or rex.ui.pick{ title = "Kill '" .. name .. "'?", items = { "Kill", "Cancel" } } == "Kill"
     if ok then
-      for _, id in ipairs(ids) do
-        check(rex.call("session.attach", { session_id = id }))
-        check(rex.call("session.destroy", { session_id = id }))
-      end
+      check(rex.call("session.attach", { session_id = id }))
+      check(rex.call("session.destroy", { session_id = id }))
     end
   end,
 }
