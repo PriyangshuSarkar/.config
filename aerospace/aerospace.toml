@@ -2,8 +2,18 @@
 # AeroSpace Configuration File
 # -----------------------------
 
+config-version = 2
+
+auto-reload-config = true
+
 # Start AeroSpace at login
 start-at-login = true
+
+# v2 no longer infers these from the keybindings, so list them explicitly
+persistent-workspaces = ['1', '2', '3', '4']
+
+# Experimental: native macOS tabs (needs an AeroSpace restart)
+experimental-native-tabs = true
 
 # -----------------------------
 # Startup Commands
@@ -15,7 +25,7 @@ exec-on-workspace-change = [
   '/bin/bash',
   '-c',
   # 'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
-  'exec-and-forget borders',
+  'borders',
 ]
 
 # -----------------------------
@@ -28,7 +38,7 @@ enable-normalization-opposite-orientation-for-nested-containers = true
 # Layout Defaults
 # -----------------------------
 accordion-padding = 0
-default-root-container-layout = 'tiles' # tiles | accordion
+default-root-container-layout = 'tiles'     # tiles | accordion
 default-root-container-orientation = 'auto' # horizontal | vertical | auto
 
 # -----------------------------
