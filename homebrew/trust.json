@@ -5,10 +5,6 @@
     "oven-sh/bun",
     "slp/krunkit"
   ],
-  "trustedcasks": [
-    "nikitabobko/tap/aerospace"
-  ],
-  "trustedformulae": [
-    "felixkratz/formulae/borders"
-  ]
+  "trustedcasks": ["nikitabobko/tap/aerospace"],
+  "trustedformulae": ["felixkratz/formulae/borders"]
 }

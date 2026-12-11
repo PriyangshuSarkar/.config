@@ -101,10 +101,18 @@ local function toggle_block_comment(l1, l2)
   if lines[1]:match("^%s*/%*") and lines[#lines]:match("%*/%s*$") then
     for i, line in ipairs(lines) do
       local body = line
-      if i == 1 then body = body:gsub("^%s*/%*+%s?", "") end
-      if i == #lines then body = body:gsub("%s*%*+/%s*$", "") end
-      if i ~= 1 then body = body:gsub("^%s*%* ?", "") end
-      if body:match("%S") then out[#out + 1] = indent .. body end
+      if i == 1 then
+        body = body:gsub("^%s*/%*+%s?", "")
+      end
+      if i == #lines then
+        body = body:gsub("%s*%*+/%s*$", "")
+      end
+      if i ~= 1 then
+        body = body:gsub("^%s*%* ?", "")
+      end
+      if body:match("%S") then
+        out[#out + 1] = indent .. body
+      end
     end
   else
     out[1] = indent .. "/**"
@@ -129,7 +137,9 @@ end, { desc = "Uncomment block comment" })
 
 vim.keymap.set("x", "<leader>cb", function()
   local l1, l2 = vim.fn.line("v"), vim.fn.line(".")
-  if l1 > l2 then l1, l2 = l2, l1 end
+  if l1 > l2 then
+    l1, l2 = l2, l1
+  end
   vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "nx", false)
   toggle_block_comment(l1, l2)
 end, { desc = "Toggle block comment" })

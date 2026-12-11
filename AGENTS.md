@@ -38,7 +38,6 @@ LazyVim-based setup using lazy.nvim plugin manager:
 - **Plugins**: `nvim/lua/plugins/` contains custom plugin configurations
 - **Key plugins**: colorscheme, git integration, formatting, lualine
 
-
 ### Other Key Configurations
 
 - **Starship prompt**: `starship.toml` (repo root) — ANSI terminal colors (inherits the Ghostty Catppuccin Mocha palette); initialized in `shell/shell.sh` (`starship init bash`/`zsh`)
@@ -92,7 +91,6 @@ gd              # Show both unstaged and staged diffs
 gstash / gstashp # git stash / git stash pop
 ```
 
-
 ### Rex sessions
 
 Run from the Rex command palette: "Open Project Session" builds the project's session if missing and opens it, via a project picker. From a shell, `rex do rad project=ops` skips the picker. Close sessions with the built-in "Close Session".
@@ -135,18 +133,18 @@ nvim --headless "+TSUpdate" "+qall"
 
 Every commit message must be exactly what [git-cz](https://github.com/streamich/git-cz) would produce (defaults from `lib/defaults.js` and `lib/formatCommitMessage.js`). Never use a type or emoji outside this table.
 
-| Type | Emoji | Use for |
-| --- | --- | --- |
-| `feat` | 🎸 | A new feature |
-| `fix` | 🐛 | A bug fix |
-| `chore` | 🤖 | Build process or auxiliary tool changes |
-| `docs` | ✏️ | Documentation only changes |
-| `refactor` | 💡 | A code change that neither fixes a bug nor adds a feature |
-| `style` | 💄 | Markup, white-space, formatting, missing semi-colons... |
-| `perf` | ⚡️ | A code change that improves performance |
-| `test` | 💍 | Adding missing tests |
-| `ci` | 🎡 | CI related changes |
-| `release` | 🏹 | Create a release commit |
+| Type       | Emoji | Use for                                                   |
+| ---------- | ----- | --------------------------------------------------------- |
+| `feat`     | 🎸    | A new feature                                             |
+| `fix`      | 🐛    | A bug fix                                                 |
+| `chore`    | 🤖    | Build process or auxiliary tool changes                   |
+| `docs`     | ✏️    | Documentation only changes                                |
+| `refactor` | 💡    | A code change that neither fixes a bug nor adds a feature |
+| `style`    | 💄    | Markup, white-space, formatting, missing semi-colons...   |
+| `perf`     | ⚡️    | A code change that improves performance                   |
+| `test`     | 💍    | Adding missing tests                                      |
+| `ci`       | 🎡    | CI related changes                                        |
+| `release`  | 🏹    | Create a release commit                                   |
 
 **Layout** (every section except the header is optional):
 
