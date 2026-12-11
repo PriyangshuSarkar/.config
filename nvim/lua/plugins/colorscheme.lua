@@ -10,7 +10,7 @@ return {
     priority = 1000,
     opts = {
       flavour = "mocha", -- latte, frappe, macchiato, mocha
-      transparent_background = false,
+      transparent_background = true,
       term_colors = true,
       float = {
         transparent = false,
