@@ -25,11 +25,12 @@ window-inherit-working-directory = true
 # 2. Font & Cursor Configuration
 ########################################
 
-font-family = "JetBrains Mono"
+font-family = "Fira Code"
 
 font-family = "Symbols Nerd Font"
 
 font-size = 14
+font-thicken = true
 
 # Cursor Style
 cursor-style = block
