@@ -17,6 +17,22 @@
       "configKey": "exec",
       "allowed": true,
       "decidedAt": 1797015241833
+    },
+    {
+      "configFile": "/Users/priyangshusarkar09/.config/dprint.json",
+      "plugin": "https://plugins.dprint.dev/prettier-0.67.0.json@7a864f83de170ad92f27df81366955606f87ea95b00d0de7263f061e72345f87",
+      "configHash": "1:b4ef050e0e4eec64280dc9c69ac781f618d7988fa40b11d7ae5271690aedfc2b",
+      "configKey": "prettier",
+      "allowed": true,
+      "decidedAt": 1797015405061
+    },
+    {
+      "configFile": "/Users/priyangshusarkar09/.config/dprint.json",
+      "plugin": "https://plugins.dprint.dev/exec-0.6.0.json@a054130d458f124f9b5c91484833828950723a5af3f8ff2bd1523bd47b83b364",
+      "configHash": "1:f08268c0841acc17ace28c9c32c3050a89a7b43224dfa54287ef6edbc54dd8cf",
+      "configKey": "exec",
+      "allowed": true,
+      "decidedAt": 1797015405061
     }
   ]
 }
