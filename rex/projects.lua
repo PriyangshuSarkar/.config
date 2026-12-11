@@ -1,5 +1,5 @@
 -- ===============================
--- project sessions: rad / rkd
+-- project sessions: rad
 -- ===============================
 -- Each project gets a claude tab and a second tab with a shell
 -- plus a minimised floating dev server. `rex do rad project=ops`
@@ -124,26 +124,5 @@ rex.action{
     local repos = {}
     for _, p in ipairs(projects[name]) do repos[#repos + 1] = p.dir:match("[^/]+$") end
     return "✨ built and opened '" .. name .. "' (" .. table.concat(repos, ", ") .. ")"
-  end,
-}
-
-rex.action{
-  name  = "rkd",
-  title = "Kill Project Session",
-  args  = { project = "string?" },
-  ---@param ctx table
-  ---@param args rex.ProjectArgs
-  run   = function(ctx, args)
-    local name = args.project or rex.ui.pick{ title = "Kill project", items = names() }
-    if name == nil then return end
-    local id = find_session(name)
-    if id == nil then return "ℹ️  no '" .. name .. "' session running" end
-    local ok = args.project ~= nil or rex.ui.pick{ title = "Kill '" .. name .. "'?", items = { "Kill", "Cancel" } } == "Kill"
-    if ok then
-      check(rex.call("session.attach", { session_id = id }))
-      check(rex.call("session.destroy", { session_id = id }))
-      return "💀 killed '" .. name .. "'"
-    end
-    return "🚫 '" .. name .. "' not killed"
   end,
 }

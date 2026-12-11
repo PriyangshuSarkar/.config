@@ -1,6 +1,3 @@
-# Catppuccin Mocha — Ghostty theme format, for Rex.app "Import Theme File"
-# Ported from https://github.com/catppuccin/kitty/blob/main/themes/mocha.conf (MIT)
-
 palette = 0=#45475a
 palette = 1=#f38ba8
 palette = 2=#a6e3a1
@@ -17,10 +14,10 @@ palette = 12=#74a8fc
 palette = 13=#f2aede
 palette = 14=#6bd7ca
 palette = 15=#bac2de
-
-background = #1e1e2e
-foreground = #cdd6f4
-cursor-color = #f5e0dc
-cursor-text = #1e1e2e
-selection-background = #f5e0dc
-selection-foreground = #1e1e2e
+background = 1e1e2e
+foreground = cdd6f4
+cursor-color = f5e0dc
+cursor-text = 11111b
+selection-background = 353749
+selection-foreground = cdd6f4
+split-divider-color = 313244

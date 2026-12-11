@@ -27,7 +27,7 @@ The shell environment is split into modular components:
   - `gsw.sh`, `gn.sh`, `gb.sh`, `gd.sh`, `gr.sh`, `gdel.sh`, `gp.sh`, `gsy.sh` (with its private helpers), `completion.sh`
   - `gsy` - branch sync that merges in the remote tracking branch and an optional extra branch; `--all` syncs every local branch
 
-- **`rex/init.lua`**: Rex config (reload keybinding; loads `rex/projects.lua` via `require`). **`rex/projects.lua`** defines two custom actions, `rad` and `rkd` (Lua, `rex.action`). `rad` opens a project session (`ops`: api + web, `battery`: be + fe), building it first if missing: per project a `claude` tab, and a second tab with a shell plus a minimised floating pane running the dev server (`npm run start:dev` for api/be, `npm run dev` for web/fe). Floating panes restore full-window. `claude` and the dev server are typed into a shell (`initial_input`) rather than run as the pane program, so quitting one leaves a shell prompt instead of closing the pane. `rkd` kills a project session permanently. Both ask via a picker, or take `project=<name>` from the CLI. Sessions other than the action's own need `session.attach` before API calls (see `build` in the file).
+- **`rex/init.lua`**: Rex config (reload keybinding; loads `rex/projects.lua` via `require`). **`rex/projects.lua`** defines one custom action, `rad` (Lua, `rex.action`). `rad` opens a project session (`ops`: api + web, `battery`: be + fe), building it first if missing: per project a `claude` tab, and a second tab with a shell plus a minimised floating pane running the dev server (`npm run start:dev` for api/be, `npm run dev` for web/fe). Floating panes restore full-window. `claude` and the dev server are typed into a shell (`initial_input`) rather than run as the pane program, so quitting one leaves a shell prompt instead of closing the pane. It asks via a picker, or takes `project=<name>` from the CLI. There is no kill action: use Rex's built-in Close Session. Sessions other than the action's own need `session.attach` before API calls (see `build` in the file).
 
 ### Neovim Configuration
 
@@ -95,7 +95,7 @@ gstash / gstashp # git stash / git stash pop
 
 ### Rex sessions
 
-Run from the Rex command palette: "Open Project Session" builds the project's session if missing and opens it; "Kill Project Session" (asks Kill/Cancel, permanent) removes it. Both show a project picker. From a shell, `rex do rad project=ops` / `rex do rkd project=battery` skip the picker (rkd then kills without asking).
+Run from the Rex command palette: "Open Project Session" builds the project's session if missing and opens it, via a project picker. From a shell, `rex do rad project=ops` skips the picker. Close sessions with the built-in "Close Session".
 
 ### System Maintenance
 
